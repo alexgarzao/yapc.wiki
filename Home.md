@@ -95,3 +95,22 @@ Tasks:
   * BDD
   * TDD
   * Performance tests
+
+## Performance tests
+
+It's not necessary to be complex tests. Starting with basic tests are ok.
+
+For each proposed test below, measure the following information:
+* Total time
+* Average time, best time, worst time
+* Kbytes per second
+* Requests per second
+* Time to first byte
+
+Test cases:
+* Get 1 object 100 times
+* Get 1 object 1000 times
+* Get 10 objects, 100 times
+* Get 10 objects, 1000 times
+* Get 100 objects, 1 time each one
+* Get 1000 objects, 1 time each one
