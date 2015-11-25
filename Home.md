@@ -18,7 +18,7 @@ Welcome to the yapc wiki!
   * Accept
   * Read request
   * Match request in configuration
-  * Send 404 if appropriate
+  * Send 404, 3xx, ... if appropriate
   * Connect in the upstream
   * While there is object data
     * Read object data (4KB buffer)
@@ -73,28 +73,46 @@ Components:
 The goal of this version is to have a functional proxy system. Optimizations are not in this scope.
 
 Tasks:
+* ~~Bind in the network port (Startup manager)~~
+* ~~Listen (Startup manager)~~
+* ~~For each connection request (Requests manager)~~
+  * ~~Log request~~
+  * ~~Accept~~
+  * ~~Read request~~
+  * ~~Connect in the upstream~~
+  * ~~While there is object data, read and send to downstream~~
+* ~~Logs (Permanent log manager)~~
+* ~~Intercept signals (INT, HUP, …)~~
+* ~~Initial tests:~~
+  * ~~BDD~~
+  * ~~Performance tests~~
+
+
+# VERSION 2 (PROXY + BASIC CONFIG)
+
+The goal of this version is to have a functional proxy system with a basic config. Optimizations are not in this scope.
+
+New tasks:
 * Load configuration (Config manager)
   * Based on rules, without any kind of code generation
   * Each rule informs if the request will be sent to the upstream, or rejected
   * Section with common configs like port to bind, IP, ...
-* ~~Bind in the network port (Startup manager)~~
-* ~~Listen (Startup manager)~~
 * For each connection request (Requests manager)
-  * Log request
-  * ~~Accept~~
-  * ~~Read request~~
   * Match request in configuration
-  * Send 404 if appropriate
-  * ~~Connect in the upstream~~
-  * While there is object data
-    * Read object data (max size = 4KB buffer)
-    * Send data to downstream
-* Logs (Permanent log manager)
-* Intercept signals (KILL, STOP, …), error handler, workflow of the components (Core)
-* Tests:
-  * BDD
+  * Send 404, 3XX, ... if appropriate
+  * While there is object data, read and send to downstream
+* Error handler
+* Workflow of the components (Core)
+* Initial tests:
   * TDD
-  * Performance tests
+
+
+# VERSION 3
+
+* While there is object data
+  * Read object data (max size = 4KB buffer)
+  * Send data to downstream
+
 
 ## Performance tests
 
