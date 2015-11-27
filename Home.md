@@ -8,6 +8,7 @@ Welcome to the yapc wiki!
 * Log manager/statistics: is a good idea uses the same approach that varnish? Or it must be considered an improvement?
 * Is a good idea to have more than one option to do the storage, log, and so on?
   * Maybe, based in the config, I can rewrite some code to use a specific storage backend, log system, … With this approach, this project can be used like a framework to construct a custom proxy cache system :-)
+* It is necessary to set runtime.GOMAXPROCS?
 
 # Startup sequence (final version)
 * If the config was changed, generate the source's configuration, compile and build the new proxy binary
